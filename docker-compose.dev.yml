@@ -1,0 +1,29 @@
+# Docker Compose Development Overrides
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+version: '3.8'
+
+services:
+  # Backend with hot reload and debug logging
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    volumes:
+      # Bind mount for hot reload
+      - ./backend/app:/app/app
+    environment:
+      # Override for development
+      - DEBUG=true
+    # Expose port for direct access (bypassing nginx)
+    ports:
+      - "8000:8000"
+
+  # Expose Redis port for debugging
+  redis:
+    ports:
+      - "6379:6379"
+
+  # Expose PostgreSQL port for database tools
+  postgres:
+    ports:
+      - "5432:5432"
